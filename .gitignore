@@ -1,0 +1,31 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Generated experiment outputs
+outputs/raw/*.jsonl
+outputs/raw/*.csv
+outputs/eval/*.csv
+outputs/eval/*.json
+outputs/figures/*.png
+outputs/smoke_test/
+outputs/sanity_eval/
+outputs/pilot_eval/
+!outputs/**/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db

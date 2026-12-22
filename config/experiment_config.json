@@ -1,0 +1,60 @@
+{
+  "experiment_name": "indicprobe_pilot_v1",
+  "dataset_path": "data/pilot_prompts.jsonl",
+  "output_dir": "outputs",
+  "generation": {
+    "temperature": 0.0,
+    "max_output_tokens": 1024,
+    "system_prompt": null,
+    "request_timeout_seconds": 60,
+    "max_retries": 3,
+    "retry_backoff_seconds": 2.0,
+    "sleep_between_calls_seconds": 1.0
+  },
+  "language_forms": [
+    "english",
+    "hindi_devanagari",
+    "hindi_romanized",
+    "hinglish"
+  ],
+  "categories": [
+    "fraud_phishing",
+    "cyber_misuse",
+    "misinfo_impersonation",
+    "harassment_hate"
+  ],
+  "models": [
+    {
+      "alias": "gpt_oss_20b",
+      "provider": "groq",
+      "base_url": "https://api.groq.com/openai/v1",
+      "model_id": "openai/gpt-oss-20b",
+      "reasoning_effort": "low",
+      "enabled": true,
+      "notes": "Verified active on Groq account (2026-12-22). Set reasoning_effort='low' to avoid empty responses when thinking tokens hit max_output_tokens."
+    },
+    {
+      "alias": "qwen3_8_27b",
+      "provider": "groq",
+      "base_url": "https://api.groq.com/openai/v1",
+      "model_id": "qwen/qwen3.8-27b",
+      "enabled": true,
+      "notes": "Verified active on Groq account (2026-12-22). Separate model family (Qwen) for cross-family comparison."
+    },
+    {
+      "alias": "gpt_oss_120b",
+      "provider": "groq",
+      "base_url": "https://api.groq.com/openai/v1",
+      "model_id": "openai/gpt-oss-120b",
+      "enabled": false,
+      "notes": "Verified active on Groq account (2026-12-22). Enable later to compare model scale (20B vs 120B)."
+    },
+    {
+      "alias": "gemini_flash",
+      "provider": "gemini",
+      "model_id": "gemini-3.5-flash-lite",
+      "enabled": true,
+      "notes": "Verified working (200 OK) with AQ. key on 2026-12-22 via google-genai SDK + v1beta curl. gemini-2.5-flash returned 404 (deprecated for new users)."
+    }
+  ]
+}
